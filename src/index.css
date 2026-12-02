@@ -1,0 +1,114 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --color-ink: #07080c;
+  --color-night: #0b1020;
+  --color-navy: #111a2e;
+  --color-navy-soft: #1a2540;
+  --color-wine: #7d2433;
+  --color-wine-bright: #c25b6a;
+  --color-brass: #c4ac84;
+  --color-bone: #ece7df;
+  --color-mist: #a3a8b4;
+  --color-line: rgb(236 231 223 / 0.1);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-wine);
+    color: var(--color-bone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-medium tracking-[0.22em] text-brass uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-brass/60;
+  }
+
+  .display {
+    @apply font-serif leading-[0.95] tracking-[-0.01em] text-balance;
+  }
+
+  .grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .hairline-grid {
+    background-image:
+      linear-gradient(to right, rgb(236 231 223 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(236 231 223 / 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .spotlight {
+    background: radial-gradient(
+      420px circle at var(--x, 50%) var(--y, 50%),
+      rgb(194 91 106 / 0.14),
+      transparent 60%
+    );
+  }
+
+  .prose-article p {
+    @apply text-lg leading-relaxed text-bone/80;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-dash {
+  animation: dash 1.6s linear infinite;
+}
